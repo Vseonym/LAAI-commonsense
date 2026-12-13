@@ -51,7 +51,7 @@ def prepare(args):
                     raise KeyError(f"{ds} question not found: {qid}")
                 f.write(json.dumps(src[qid], ensure_ascii=False) + "\n")
         print(f"Created {path} with {len(cases)} exact human-rated questions")
-    print("\nNow run evaluate_explanations.py with --judge-model llama3.2-vision:11b")
+    print("\nNow run evaluate_explanations.py with --judge-model ministral-3:8b")
 
 
 def weighted_kappa(a, b, scale):

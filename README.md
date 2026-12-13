@@ -22,14 +22,30 @@ Explanation quality is evaluated using **Gemma 3 12B**, with an additional small
 
 ## Running the experiment
 
-With the datasets, ConceptNet database, dependencies, and Ollama models already set up, run from the project folder:
+With the datasets, ConceptNet database, dependencies, and Ollama models already set up, run from the project folder.
+
+**A-OKVQA:**
 
 ```powershell
-python run_experiment.py --limit 1145 --ranker vlm --output results/aokvqa_reproduced.jsonl
+python run_experiment.py --dataset aokvqa --limit 1145 --ranker vlm --output results/aokvqa_reproduced.jsonl
 python evaluate_explanations.py --file results/aokvqa_reproduced.jsonl --output results/aokvqa_reproduced_judged.jsonl
 ```
 
-This runs the A-OKVQA validation set and evaluates the generated explanations with Gemma 3. Use `--resume` to continue an interrupted run. MME Commonsense requires `mme_loader.py`. A-OKVQA requires the validation annotations (`aokvqa_v1p0_val.json`) and COCO `val2017` images, which are loaded using `data_loader.py`.
+**MME Commonsense:**
+
+```powershell
+python run_experiment.py --dataset mme --limit 140 --ranker vlm --output results/mme_reproduced.jsonl
+python evaluate_explanations.py --file results/mme_reproduced.jsonl --output results/mme_reproduced_judged.jsonl
+```
+
+Both commands evaluate the generated explanations using Gemma 3. Use `--resume` to continue an interrupted run.
+
+### Dataset requirements
+
+- **A-OKVQA:** Requires the validation annotations (`aokvqa_v1p0_val.json`) and COCO `val2017` images. These are loaded using `data_loader.py`.
+- **MME Commonsense:** Requires the extracted MME benchmark under `data/mme/`. Questions are automatically loaded using `mme_loader.py` when `--dataset mme` is specified.
+
+Both datasets must be downloaded separately.
 
 ## Results
 
