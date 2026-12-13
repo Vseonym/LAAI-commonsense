@@ -29,7 +29,7 @@ python run_experiment.py --limit 1145 --ranker vlm --output results/aokvqa_repro
 python evaluate_explanations.py --file results/aokvqa_reproduced.jsonl --output results/aokvqa_reproduced_judged.jsonl
 ```
 
-This runs the A-OKVQA validation set and evaluates the generated explanations with Gemma 3. Use `--resume` to continue an interrupted run. MME Commonsense requires loading its questions with `mme_loader.py`.
+This runs the A-OKVQA validation set and evaluates the generated explanations with Gemma 3. Use `--resume` to continue an interrupted run. MME Commonsense requires `mme_loader.py`. A-OKVQA requires the validation annotations (`aokvqa_v1p0_val.json`) and COCO `val2017` images, which are loaded using `data_loader.py`.
 
 ## Results
 
