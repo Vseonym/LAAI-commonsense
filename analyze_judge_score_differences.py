@@ -6,8 +6,8 @@ from statistics import mean
 
 PAIRS = [
     ('human', 'gemma', 'Gemma minus Human'),
-    ('human', 'llama', 'Ministral minus Human'),
-    ('gemma', 'llama', 'Ministral minus Gemma'),
+    ('human', 'ministral', 'Ministral minus Human'),
+    ('gemma', 'ministral', 'Ministral minus Gemma'),
 ]
 
 
