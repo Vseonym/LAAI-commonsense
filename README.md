@@ -20,6 +20,17 @@ We evaluate both approaches on:
 
 Explanation quality is evaluated using **Gemma 3 12B**, with an additional small-scale comparison against human ratings and **Ministral 3 8B**.
 
+## Running the experiment
+
+With the datasets, ConceptNet database, dependencies, and Ollama models already set up, run from the project folder:
+
+```powershell
+python run_experiment.py --limit 1145 --ranker vlm --output results/aokvqa_reproduced.jsonl
+python evaluate_explanations.py --file results/aokvqa_reproduced.jsonl --output results/aokvqa_reproduced_judged.jsonl
+```
+
+This runs the A-OKVQA validation set and evaluates the generated explanations with Gemma 3. Use `--resume` to continue an interrupted run. MME Commonsense requires loading its questions with `mme_loader.py`.
+
 ## Results
 
 | Dataset | Baseline accuracy | Augmented accuracy |
@@ -35,4 +46,4 @@ Python, Ollama, Qwen3-VL, ConceptNet, Sentence-BERT, Gemma 3, and Ministral 3.
 
 ## Author
 
-George Konditerovs — Vrije Universiteit Amsterdam
+George Konditerovs - Vrije Universiteit Amsterdam
