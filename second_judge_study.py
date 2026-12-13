@@ -94,8 +94,8 @@ def compare(args):
     session = session_data(args.session)
     judges = {
         ds: {
-            name: load_jsonl(Path(args.results_dir) / (f"{ds}_judge.jsonl" if name == "gemma" else f"{ds}_llama_judge.jsonl"))
-            for name in ("gemma", "llama")
+            name: load_jsonl(Path(args.results_dir) / (f"{ds}_judge.jsonl" if name == "gemma" else f"{ds}_ministral_judge.jsonl"))
+            for name in ("gemma", "ministral")
         } for ds in DATASETS
     }
     rows = []
@@ -104,9 +104,9 @@ def compare(args):
         ds, qid = case["dataset"], str(case["question_id"])
         human = session["ratings"].get(f"{ds}|{qid}")
         g = judges[ds]["gemma"].get(qid)
-        l = judges[ds]["llama"].get(qid)
+        l = judges[ds]["ministral"].get(qid)
         if not human or not g or not l:
-            missing.append(f"{ds}:{case['index']} missing human/Gemma/Llama")
+            missing.append(f"{ds}:{case['index']} missing human/Gemma/ministral")
             continue
         row = {"dataset":ds, "index":case["index"], "question_id":qid}
         row.update({
@@ -114,7 +114,7 @@ def compare(args):
             "human_augmented_ceq":human.get("augmented_ceq"),
             "human_pairwise":human.get("pairwise"),
         })
-        for name, result in (("gemma",g),("llama",l)):
+        for name, result in (("gemma",g),("ministral",l)):
             row.update({
                 f"{name}_baseline_ceq":rating(result,"baseline_judge"),
                 f"{name}_augmented_ceq":rating(result,"augmented_judge"),
@@ -132,11 +132,11 @@ def compare(args):
         if not subset:
             continue
         stats={"n":len(subset),"ceq_means":{},"comparisons":{}}
-        for name in ("human","gemma","llama"):
+        for name in ("human","gemma","ministral"):
             base = mean(r[f"{name}_baseline_ceq"] for r in subset)
             aug = mean(r[f"{name}_augmented_ceq"] for r in subset)
             stats["ceq_means"][name] = {"baseline":round(base,3),"augmented":round(aug,3),"delta":round(aug-base,3)}
-        for pair in (("human","gemma"),("human","llama"),("gemma","llama")):
+        for pair in (("human","gemma"),("human","ministral"),("gemma","ministral")):
             stats["comparisons"]["-".join(pair)] = metric_group(subset,*pair)
         out["by_dataset"][label] = stats
         print(f"\n{label.upper()} (n={len(subset)})")
